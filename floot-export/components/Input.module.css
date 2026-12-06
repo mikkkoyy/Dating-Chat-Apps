@@ -1,0 +1,9 @@
+@layer base {
+  /* Soft fill: a tinted well with no visible border. Hover deepens the tint;
+     focus lifts the field to the card colour with a thin primary edge and a
+     soft shadow. Shared by Input, Textarea and the Select trigger. */
+  .input {
+    font-family: var(--font-family-base);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--foreground);

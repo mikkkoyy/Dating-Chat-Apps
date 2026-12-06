@@ -1,0 +1,9 @@
+@layer base {
+  /* Quiet menu, same look as DropdownMenu: a hairline border and a deep
+     soft shadow; rows highlight with a faint tint of the text colour.
+     A destructive row: <ContextMenuItem data-variant="destructive">. */
+  .content,
+  .subContent {
+    min-width: 12rem;
+    overflow: hidden;
+    background-color: var(--popup);

@@ -1,0 +1,9 @@
+@layer base {
+  /* Soft pills: no track and no rule. Each tab is a pill; the active one is
+     filled with the same faint tint as the menu highlight and the fields. */
+  .tabsList {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */

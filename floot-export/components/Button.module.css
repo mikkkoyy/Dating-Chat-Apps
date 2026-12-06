@@ -1,0 +1,9 @@
+@layer base {
+  /* Soft lift. The brand colour is only on the primary button; secondary,
+     outline and ghost are neutral. Primary, destructive and outline sit on a
+     soft 1px shadow that grows a little on hover and drops away when pressed.
+     Heights 32 / 36 / 44px line up with Input, Select and Toggle. */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;

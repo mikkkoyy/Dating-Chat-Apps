@@ -1,0 +1,9 @@
+import {db} from "../../helpers/db";import {getServerUserSession} from "../../helpers/getServerUserSession";import {schema} from "./moderate_POST.schema";import superjson from "superjson";
+const json=(data:unknown,status=200)=>new Response(superjson.stringify(data),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
+export async function handle(request:Request){try{const {user}=await getServerUserSession(request);const input=schema.parse(superjson.parse(await request.text()));await db.transaction().execute(async trx=>{
+ const room=await trx.selectFrom("voiceRooms").select(["id","hostId","maxSpeakers","status"]).where("id","=",input.roomId).forUpdate().executeTakeFirst();if(!room||room.status!=="live")throw new Error("This room is no longer live.");
+ const profile=await trx.selectFrom("memberProfiles").select(["accountStatus","ageAssuranceStatus"]).where("userId","=",user.id).executeTakeFirst();if(!profile||profile.accountStatus!=="active"||profile.ageAssuranceStatus!=="verified")throw new Error("An active, independently age-verified account is required to moderate.");
+ const actor=await trx.selectFrom("voiceRoomMembers").select("role").where("roomId","=",room.id).where("userId","=",user.id).executeTakeFirst();if(!actor||!["host","moderator"].includes(actor.role))throw new Error("Only the host or a moderator can manage speakers.");
+ if(input.targetUserId===room.hostId)throw new Error("The host cannot be moderated.");
+ const target=await trx.selectFrom("voiceRoomMembers").select("role").where("roomId","=",room.id).where("userId","=",input.targetUserId).executeTakeFirst();if(!target)throw new Error("That member is no longer in the room.");if(actor.role==="moderator"&&target.role==="moderator")throw new Error("Moderators cannot change another moderator’s room access.");
+ if(input.action==="approve"){

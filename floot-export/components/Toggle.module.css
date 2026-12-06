@@ -1,0 +1,9 @@
+@layer base {
+  /* Neutral toggles: grey at rest, a soft tint when pressed. Heights match
+     Button (32 / 36 / 44px). The base lives here, not in Button, so
+     ToggleGroup items get it too. */
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;

@@ -1,0 +1,9 @@
+@layer base {
+  /* A hairline border on the card colour, no shadow (a lifted box is noise
+     in a long list); checked is a flat brand fill. */
+  .checkboxWrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;

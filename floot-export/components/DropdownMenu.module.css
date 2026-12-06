@@ -1,0 +1,9 @@
+@layer base {
+  /* Quiet menu: a hairline border and a deep soft shadow; rows highlight
+     with a faint tint of the text colour, never the brand colour. Shared look
+     with ContextMenu, the Select list and Command.
+     A destructive row: <DropdownMenuItem data-variant="destructive">. */
+  .content,
+  .subContent {
+    min-width: 12rem;
+    overflow: hidden;

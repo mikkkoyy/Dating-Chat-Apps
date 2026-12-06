@@ -1,0 +1,9 @@
+@layer base {
+  /* Soft lift. variant="card" (default): one container with a hairline border
+     and a faint shadow, like an outline button, with hairline dividers between
+     items. variant="plain": dividers only, for FAQs and settings pages. */
+  .card {
+    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+    border-radius: var(--radius-md);
+    background-color: var(--card);
+    color: var(--card-foreground);

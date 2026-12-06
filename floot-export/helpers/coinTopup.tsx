@@ -1,0 +1,4 @@
+import superjson from "superjson";
+export async function startCoinTopup(packageKey:string){const response=await fetch("/_api/wallet/topup",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:superjson.stringify({packageKey})});const data=superjson.parse<{url?:string;message?:string}>(await response.text());if(!response.ok||!data.url)throw new Error(data.message||"Unable to open checkout.");return data.url;}
+export async function confirmCoinTopup(sessionId:string){const response=await fetch("/_api/wallet/topup-confirm?sessionId="+encodeURIComponent(sessionId),{credentials:"include",cache:"no-store"});const data=superjson.parse<{status?:string;message?:string}>(await response.text());if(!response.ok)throw new Error(data.message||"Unable to confirm payment.");return data.status||"pending";}
+

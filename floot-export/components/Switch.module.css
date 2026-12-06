@@ -1,0 +1,9 @@
+@layer base {
+  /* A 36 x 20 track with a 16px knob, drawn centred in a box as tall as a
+     field (36px). Sized with the 18px checkbox, but the box lines it up with
+     the Input and Select next to it whatever the form's own layout does, and
+     gives it a fingertip-sized hit area. */
+  .root {
+    all: unset;
+    position: relative;
+    display: inline-flex;

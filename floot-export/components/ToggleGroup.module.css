@@ -1,0 +1,9 @@
+@layer base {
+  /* A segmented control: a tinted track, the pressed item raised as a card.
+     The track is as tall as a button of the same size (32 / 36 / 44px).
+     The root only holds the track, so layout a page puts on the group
+     (flex, wrap, gap) cannot break the track into rows. */
+  .toggleGroup {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
