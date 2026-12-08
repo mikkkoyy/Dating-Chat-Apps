@@ -7,3 +7,306 @@ import type { ColumnType } from "kysely";
 
 export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
   ? ColumnType<S, I | undefined, U>
+  : ColumnType<T, T | undefined, T>;
+
+export type Int8 = ColumnType<string, bigint | number | string, bigint | number | string>;
+
+export type Json = JsonValue;
+
+export type JsonArray = JsonValue[];
+
+export type JsonObject = {
+  [x: string]: JsonValue | undefined;
+};
+
+export type JsonPrimitive = boolean | number | string | null;
+
+export type JsonValue = JsonArray | JsonObject | JsonPrimitive;
+
+export type Timestamp = ColumnType<Date, Date | string, Date | string>;
+
+export type UserRole = "admin" | "user";
+
+export interface AgeVerificationRequests {
+  completedAt: Timestamp | null;
+  createdAt: Generated<Timestamp>;
+  id: Generated<Int8>;
+  provider: string;
+  providerReference: string | null;
+  status: Generated<string>;
+  updatedAt: Generated<Timestamp>;
+  userId: number;
+}
+
+export interface CallInvitations {
+  calleeId: number;
+  callerId: number;
+  conversationId: Int8;
+  createdAt: Generated<Timestamp>;
+  endedAt: Timestamp | null;
+  expiresAt: Generated<Timestamp>;
+  id: Generated<string>;
+  respondedAt: Timestamp | null;
+  status: Generated<string>;
+}
+
+export interface CoinTopupOrders {
+  amountPhp: Int8;
+  checkoutSessionId: string | null;
+  coins: Int8;
+  createdAt: Generated<Timestamp>;
+  creditedAt: Timestamp | null;
+  currency: Generated<string>;
+  id: Generated<Int8>;
+  packageKey: string;
+  paymentIntentId: string | null;
+  status: Generated<string>;
+  updatedAt: Generated<Timestamp>;
+  userId: number;
+}
+
+export interface Conversations {
+  createdAt: Generated<Timestamp>;
+  id: Generated<Int8>;
+  lastMessageAt: Generated<Timestamp>;
+  userHigh: number;
+  userLow: number;
+}
+
+export interface GiftTransactions {
+  coinPrice: Int8;
+  conversationId: Int8;
+  createdAt: Generated<Timestamp>;
+  giftId: string;
+  id: Generated<Int8>;
+  idempotencyKey: string;
+  recipientId: number;
+  senderId: number;
+}
+
+export interface LoginAttempts {
+  attemptedAt: Generated<Timestamp | null>;
+  email: string;
+  id: Generated<number>;
+  success: Generated<boolean | null>;
+}
+
+export interface MemberProfiles {
+  accountStatus: Generated<string>;
+  ageAssuranceStatus: Generated<string>;
+  ageAttestedAt: Timestamp | null;
+  avatarUrl: string | null;
+  bio: Generated<string>;
+  birthDate: Timestamp | null;
+  city: Generated<string>;
+  createdAt: Generated<Timestamp>;
+  displayName: string;
+  identityVerified: Generated<boolean>;
+  interests: Generated<string[]>;
+  updatedAt: Generated<Timestamp>;
+  userId: number;
+}
+
+export interface Messages {
+  body: string;
+  conversationId: Int8;
+  createdAt: Generated<Timestamp>;
+  id: Generated<Int8>;
+  messageType: Generated<string>;
+  readAt: Timestamp | null;
+  senderId: number;
+}
+
+export interface Moments {
+  caption: Generated<string>;
+  createdAt: Generated<Timestamp>;
+  expiresAt: Timestamp;
+  id: Generated<Int8>;
+  status: Generated<string>;
+  storageFilename: string;
+  userId: number;
+}
+
+export interface PasswordResetCodes {
+  attempts: Generated<number>;
+  codeHash: string;
+  createdAt: Generated<Timestamp>;
+  expiresAt: Timestamp;
+  id: Generated<number>;
+  usedAt: Timestamp | null;
+  userId: number;
+}
+
+export interface PaymentEventReceipts {
+  eventId: string;
+  eventType: string;
+  processedAt: Generated<Timestamp>;
+  stage: string;
+}
+
+export interface ProfileMatches {
+  createdAt: Generated<Timestamp>;
+  id: Generated<Int8>;
+  userHigh: number;
+  userLow: number;
+}
+
+export interface ProfileSwipes {
+  action: string;
+  actorId: number;
+  createdAt: Generated<Timestamp>;
+  id: Generated<Int8>;
+  targetId: number;
+}
+
+export interface PushSubscriptions {
+  createdAt: Generated<Timestamp>;
+  identity: string;
+  subscription: Json;
+  updatedAt: Generated<Timestamp>;
+  userId: number;
+}
+
+export interface Sessions {
+  createdAt: Generated<Timestamp | null>;
+  expiresAt: Timestamp;
+  id: string;
+  lastAccessed: Generated<Timestamp | null>;
+  userId: number;
+}
+
+export interface UserBlocks {
+  blockedId: number;
+  blockerId: number;
+  createdAt: Generated<Timestamp>;
+}
+
+export interface UserPasswords {
+  createdAt: Generated<Timestamp | null>;
+  id: Generated<number>;
+  passwordHash: string;
+  userId: number;
+}
+
+export interface UserReports {
+  category: string;
+  createdAt: Generated<Timestamp>;
+  details: Generated<string>;
+  id: Generated<Int8>;
+  reportedId: number;
+  reporterId: number;
+}
+
+export interface Users {
+  avatarUrl: string | null;
+  createdAt: Generated<Timestamp | null>;
+  displayName: string;
+  email: string;
+  id: Generated<number>;
+  role: Generated<UserRole>;
+  updatedAt: Generated<Timestamp | null>;
+}
+
+export interface VirtualGifts {
+  active: Generated<boolean>;
+  coinPrice: Int8;
+  emoji: string;
+  id: string;
+  name: string;
+  sortOrder: Generated<number>;
+}
+
+export interface VoiceRoomMembers {
+  joinedAt: Generated<Timestamp>;
+  role: Generated<string>;
+  roomId: string;
+  userId: number;
+}
+
+export interface VoiceRoomMessages {
+  body: string;
+  createdAt: Generated<Timestamp>;
+  id: Generated<Int8>;
+  roomId: string;
+  senderId: number;
+}
+
+export interface VoiceRooms {
+  createdAt: Generated<Timestamp>;
+  endedAt: Timestamp | null;
+  hostId: number;
+  id: Generated<string>;
+  maxSpeakers: Generated<number>;
+  status: Generated<string>;
+  title: string;
+  topic: Generated<string>;
+}
+
+export interface VoiceRoomSpeakerRequests {
+  createdAt: Generated<Timestamp>;
+  id: Generated<Int8>;
+  roomId: string;
+  status: Generated<string>;
+  updatedAt: Generated<Timestamp>;
+  userId: number;
+}
+
+export interface WalletAccounts {
+  balance: Generated<Int8>;
+  createdAt: Generated<Timestamp>;
+  updatedAt: Generated<Timestamp>;
+  userId: number;
+}
+
+export interface WalletLedger {
+  amount: Int8;
+  balanceAfter: Int8;
+  createdAt: Generated<Timestamp>;
+  entryType: string;
+  id: Generated<Int8>;
+  idempotencyKey: string | null;
+  referenceId: string | null;
+  referenceType: string | null;
+  userId: number;
+}
+
+export interface DB {
+  ageVerificationRequests: AgeVerificationRequests;
+  callInvitations: CallInvitations;
+  coinTopupOrders: CoinTopupOrders;
+  conversations: Conversations;
+  giftTransactions: GiftTransactions;
+  loginAttempts: LoginAttempts;
+  memberProfiles: MemberProfiles;
+  messages: Messages;
+  moments: Moments;
+  passwordResetCodes: PasswordResetCodes;
+  paymentEventReceipts: PaymentEventReceipts;
+  profileMatches: ProfileMatches;
+  profileSwipes: ProfileSwipes;
+  pushSubscriptions: PushSubscriptions;
+  sessions: Sessions;
+  userBlocks: UserBlocks;
+  userPasswords: UserPasswords;
+  userReports: UserReports;
+  users: Users;
+  virtualGifts: VirtualGifts;
+  voiceRoomMembers: VoiceRoomMembers;
+  voiceRoomMessages: VoiceRoomMessages;
+  voiceRooms: VoiceRooms;
+  voiceRoomSpeakerRequests: VoiceRoomSpeakerRequests;
+  walletAccounts: WalletAccounts;
+  walletLedger: WalletLedger;
+}
+
+
+// Use these for zod schema enums or other purposes, since the kysely enums are just types
+export const UserRoleArrayValues: [UserRole, ...UserRole[]] = ["admin","user"];
+// Table/column names whose snake_case spelling kysely's default CamelCasePlugin
+// cannot recover from the camelCase name used in code (an underscore directly
+// before a digit, e.g. reminder_48h_sent ⇄ reminder48hSent). The db helper's
+// CamelCasePlugin subclass consults this map so those identifiers work in
+// queries. Regenerated on every schema pull.
+export const kyselyIdentifierOverrides: Record<string, string> = {};
+
+// Note: kysely maps the table/column/enum names from snake_case to camelCase and PascalCase. When running SQL statements, make sure to use snake_case, but TypeScript code should use camelCase or PascalCase.
