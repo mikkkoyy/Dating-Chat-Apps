@@ -7,3 +7,18 @@ export async function handle(request:Request){try{const {user}=await getServerUs
  if(input.targetUserId===room.hostId)throw new Error("The host cannot be moderated.");
  const target=await trx.selectFrom("voiceRoomMembers").select("role").where("roomId","=",room.id).where("userId","=",input.targetUserId).executeTakeFirst();if(!target)throw new Error("That member is no longer in the room.");if(actor.role==="moderator"&&target.role==="moderator")throw new Error("Moderators cannot change another moderator’s room access.");
  if(input.action==="approve"){
+  if(target.role!=="listener")throw new Error("That member is already a speaker.");
+  const count=await trx.selectFrom("voiceRoomMembers").select(eb=>eb.fn.countAll<number>().as("total")).where("roomId","=",room.id).where("role","in",["host","moderator","speaker"]).executeTakeFirst();
+  if(Number(count?.total||0)>=room.maxSpeakers)throw new Error("All speaker seats are currently occupied.");
+  await trx.updateTable("voiceRoomMembers").set({role:"speaker"}).where("roomId","=",room.id).where("userId","=",input.targetUserId).execute();
+  await trx.updateTable("voiceRoomSpeakerRequests").set({status:"approved",updatedAt:new Date()}).where("roomId","=",room.id).where("userId","=",input.targetUserId).execute();
+ }else if(input.action==="decline"){
+  await trx.updateTable("voiceRoomSpeakerRequests").set({status:"declined",updatedAt:new Date()}).where("roomId","=",room.id).where("userId","=",input.targetUserId).where("status","=","pending").execute();
+ }else if(input.action==="remove"){
+  await trx.deleteFrom("voiceRoomMembers").where("roomId","=",room.id).where("userId","=",input.targetUserId).execute();
+  await trx.updateTable("voiceRoomSpeakerRequests").set({status:"declined",updatedAt:new Date()}).where("roomId","=",room.id).where("userId","=",input.targetUserId).execute();
+ }else{
+  if(!["host","moderator","speaker"].includes(target.role))throw new Error("Only speakers can be muted or unmuted.");
+  await trx.updateTable("voiceRoomMembers").set({role:input.action==="mute"?"listener":"speaker"}).where("roomId","=",room.id).where("userId","=",input.targetUserId).execute();
+ }
+ });return json({ok:true});}catch(error){const message=error instanceof Error?error.message:"Unable to moderate this room.";return json({message:message.includes("Not authenticated")?"Please sign in.":message},message.includes("Not authenticated")?401:400);}}

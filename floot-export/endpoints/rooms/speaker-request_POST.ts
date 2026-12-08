@@ -7,3 +7,7 @@ export async function handle(request:Request){try{const {user}=await getServerUs
  const blocked=await trx.selectFrom("userBlocks").select("blockerId").where(eb=>eb.or([eb.and([eb("blockerId","=",user.id),eb("blockedId","=",room.hostId)]),eb.and([eb("blockerId","=",room.hostId),eb("blockedId","=",user.id)])])).executeTakeFirst();if(blocked)throw new Error("This room is unavailable.");
  const existing=await trx.selectFrom("voiceRoomSpeakerRequests").select(["id","status"]).where("roomId","=",roomId).where("userId","=",user.id).executeTakeFirst();
  if(existing?.status==="pending")return {status:"pending"};
+ if(existing)await trx.updateTable("voiceRoomSpeakerRequests").set({status:"pending",updatedAt:new Date()}).where("id","=",existing.id).execute();else await trx.insertInto("voiceRoomSpeakerRequests").values({roomId,userId:user.id,status:"pending"}).execute();
+ return {status:"pending"};
+ });return json(result);
+ }catch(error){const message=error instanceof Error?error.message:"Unable to request the microphone.";return json({message:message.includes("Not authenticated")?"Please sign in.":message},message.includes("Not authenticated")?401:400);}}
