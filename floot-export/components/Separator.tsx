@@ -7,3 +7,17 @@ interface SeparatorProps {
   className?: string;
   decorative?: boolean;
 }
+
+export const Separator = ({
+  orientation = "horizontal",
+  className = "",
+  decorative = true,
+}: SeparatorProps) => {
+  return (
+    <SeparatorPrimitive.Root
+      className={`${styles.separator} ${styles[orientation]} ${className ?? ""}`}
+      orientation={orientation}
+      decorative={decorative}
+    />
+  );
+};
