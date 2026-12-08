@@ -7,3 +7,12 @@ export async function createStripeCheckoutSession(
 ): Promise<{ id: string; url: string }> {
   const returnUrl = getPaymentsReturnUrl(request);
   return stripeRequest<{ id: string; url: string }>({
+    method: "POST",
+    path: "/v1/checkout/sessions",
+    params: {
+      ...params,
+      success_url: returnUrl + "?checkoutSessionId={CHECKOUT_SESSION_ID}",
+      cancel_url: returnUrl,
+    },
+  });
+}
