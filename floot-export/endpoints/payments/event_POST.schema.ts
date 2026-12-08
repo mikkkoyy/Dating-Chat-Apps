@@ -7,3 +7,12 @@ export const schema = z
   })
   .passthrough();
 
+export type InputType = z.infer<typeof schema>;
+
+export type OutputType =
+  | {
+      received: true;
+    }
+  | {
+      error: string;
+    };

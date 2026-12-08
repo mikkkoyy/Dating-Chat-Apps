@@ -7,3 +7,10 @@ export async function handle() {
     return Response.json({ publishableKey, stripeAccountId } satisfies OutputType, {
       headers: { "Cache-Control": "no-store" },
     });
+  } catch {
+    return Response.json(
+      { error: "Payments are temporarily unavailable" },
+      { status: 503, headers: { "Cache-Control": "no-store" } }
+    );
+  }
+}
