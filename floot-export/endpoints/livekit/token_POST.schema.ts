@@ -7,3 +7,14 @@ export const schema = z.object({
   displayName: z.string().trim().min(1).max(48).optional(),
 });
 export type InputType = z.infer<typeof schema>;
+export type OutputType = { token: string; url: string; identity: string; expiresAt: number; canPublish?: boolean; role?: string };
+export const postLivekitToken = async (body: InputType): Promise<OutputType> => {
+  const response = await fetch("/_api/livekit/token", {
+    method: "POST", credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: superjson.stringify(schema.parse(body)),
+  });
+  const data = superjson.parse<OutputType | { error?: string }>(await response.text());
+  if (!response.ok) throw new Error((data as { error?: string }).error || "Unable to join the live room");
+  return data as OutputType;
+};

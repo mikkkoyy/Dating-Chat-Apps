@@ -7,3 +7,5 @@ export const postRespondCall=async(body:InputType):Promise<OutputType>=>{
  const response=await fetch("/_api/calls/respond",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:superjson.stringify(schema.parse(body))});
  const data=superjson.parse<OutputType|{error?:string}>(await response.text());
  if(!response.ok)throw new Error((data as {error?:string}).error||"Unable to respond to call.");
+ return data as OutputType;
+};
