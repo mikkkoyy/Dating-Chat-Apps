@@ -7,3 +7,26 @@
   }
 
   .textarea::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  .noResize {
+    resize: none;
+  }
+
+  .clear {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .clear:hover,
+  .clear:focus {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+}
