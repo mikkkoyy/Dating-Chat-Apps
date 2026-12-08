@@ -7,3 +7,9 @@ function Skeleton({
   return (
     <div
       className={`${styles.skeleton} ${className ?? ""}`}
+      {...props}
+    />
+  )
+}
+
+export { Skeleton }
