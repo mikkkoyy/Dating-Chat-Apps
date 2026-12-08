@@ -105,11 +105,11 @@
     font-size: 1rem;
     padding: var(--spacing-1) var(--spacing-2);
   }
-  
+
   .content {
     max-width: 350px;
   }
-  
+
   .lockIcon {
     width: 1rem;
     height: 1rem;
