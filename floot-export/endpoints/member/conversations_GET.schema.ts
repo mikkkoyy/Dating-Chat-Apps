@@ -7,3 +7,4 @@ export const getMemberConversations = async (): Promise<OutputType> => {
   const data = superjson.parse<{ message?: string } & OutputType>(text);
   if (!response.ok) throw new Error(data.message || "Unable to load conversations.");
   return data;
+};
