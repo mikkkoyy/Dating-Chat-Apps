@@ -7,3 +7,15 @@ export async function handle(request:Request){
    const room=await trx.selectFrom("voiceRooms").select(["id","hostId","status"]).where("id","=",input.roomId).forUpdate().executeTakeFirst();
    if(!room)return {ended:false};
    if(room.hostId===user.id){
+    if(room.status==="live")await trx.updateTable("voiceRooms").set({status:"ended",endedAt:new Date()}).where("id","=",room.id).execute();
+    await trx.updateTable("voiceRoomSpeakerRequests").set({status:"declined",updatedAt:new Date()}).where("roomId","=",room.id).where("status","=","pending").execute();
+    await trx.deleteFrom("voiceRoomMembers").where("roomId","=",room.id).execute();
+    return {ended:true};
+   }
+   await trx.updateTable("voiceRoomSpeakerRequests").set({status:"declined",updatedAt:new Date()}).where("roomId","=",room.id).where("userId","=",user.id).where("status","=","pending").execute();
+   await trx.deleteFrom("voiceRoomMembers").where("roomId","=",room.id).where("userId","=",user.id).execute();
+   return {ended:false};
+  });
+  return json({ok:true,...result});
+ }catch(error){const message=error instanceof Error?error.message:"Unable to leave room.";return json({message:message.includes("Not authenticated")?"Please sign in.":message},message.includes("Not authenticated")?401:400);}
+}
