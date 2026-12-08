@@ -7,3 +7,4 @@ export async function finalizeMoment(momentId: string) {
   const data = superjson.parse<{ ok?: boolean; message?: string }>(await response.text());
   if (!response.ok) throw new Error(data.message || "Unable to publish moment.");
   return data;
+}

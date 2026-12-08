@@ -7,3 +7,4 @@ export const postMemberSafety = async (body: InputType) => {
   const data = superjson.parse<{ message?: string; ok?: true }>(await response.text());
   if (!response.ok) throw new Error(data.message || "Unable to complete this safety action.");
   return data;
+};
